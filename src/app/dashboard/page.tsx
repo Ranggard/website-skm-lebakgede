@@ -97,6 +97,8 @@ export default function DashboardPage() {
 
       if (data.user.role === 'admin') {
         router.push('/admin')
+      } else if (data.user.role === 'lurah') {
+        router.push('/lurah')
       } else {
         router.push('/staf')
       }

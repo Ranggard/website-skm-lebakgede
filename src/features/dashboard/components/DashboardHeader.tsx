@@ -42,7 +42,13 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
                 <span>Dashboard SKM Petugas</span>
                 <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                  <span>Petugas: {adminUser?.username || 'Staf'}</span>
+                  <span>
+                    {adminUser?.role === 'lurah'
+                      ? 'Lurah'
+                      : adminUser?.role === 'admin'
+                        ? 'Admin'
+                        : 'Staf'}
+                  </span>
                 </span>
               </div>
               <div className="text-[11px] text-gray-500 leading-none">
